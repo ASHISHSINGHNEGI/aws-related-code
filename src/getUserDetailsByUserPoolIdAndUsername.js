@@ -8,7 +8,7 @@ const client = new CognitoIdentityProviderClient({ region: "ap-south-1" });
 async function getUserAttributes(username) {
     const res = await client.send(
         new AdminGetUserCommand({
-            UserPoolId: "ap-south-1_hjWMgpsJI",
+            UserPoolId: process.env.USER_POOL_ID,
             Username: username
         })
     );
